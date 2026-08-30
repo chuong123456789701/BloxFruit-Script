@@ -1,37 +1,43 @@
 -- ========================================
 -- MY HUB - BLOX FRUIT
 -- Tác giả: chuong123456789701
+-- Dùng Rayfield (không ZingMod)
 -- ========================================
 
 print("[START] Loading My Hub...")
 
-local OrionLib = loadstring(game:HttpGet('https://raw.githubusercontent.com/vinh12eqweaws/zingmods/refs/heads/main/zingpro'))()
+-- Tải Rayfield Library
+local Rayfield = loadstring(game:HttpGet("https://raw.githubusercontent.com/Sirius-User/sirius/main/Rayfield.lua"))()
 
-local Window = OrionLib:MakeWindow({
+-- Tạo cửa sổ
+local Window = Rayfield:CreateWindow({
     Name = "My Hub",
-    HidePremium = false,
-    SaveConfig = true,
-    ConfigFolder = "MyHub"
+    LoadingTitle = "Loading...",
+    LoadingSubtitle = "by chuong123456789701",
+    ConfigurationSaving = {
+        Enabled = true,
+        FolderName = "MyHub",
+        FileName = "Config"
+    }
 })
 
-local FarmTab = Window:MakeTab({
-    Name = "Farm",
-    Icon = "rbxassetid://4483345998",
-    PremiumOnly = false
-})
+-- ===== TAB 1: FARM =====
+local FarmTab = Window:CreateTab("Farm", 4483362458)
 
-FarmTab:AddButton({
+-- Nút Farm Nhanh
+FarmTab:CreateButton({
     Name = "Farm Nhanh",
     Callback = function()
         loadstring(game:HttpGet("https://api.realaya.xyz/v1/files/l/73mkp0aqyfo4ypy8hvl0nz10lq49fey5.lua"))()
     end
 })
 
+-- Toggle Auto Farm (tự viết)
 local farmEnabled = false
 local farmConnection = nil
-FarmTab:AddToggle({
+FarmTab:CreateToggle({
     Name = "Auto Farm (của tôi)",
-    Default = false,
+    CurrentValue = false,
     Callback = function(Value)
         farmEnabled = Value
         if Value then
@@ -70,51 +76,44 @@ FarmTab:AddToggle({
     end
 })
 
-local TeleTab = Window:MakeTab({
-    Name = "Teleport",
-    Icon = "rbxassetid://4483345998",
-    PremiumOnly = false
-})
+-- ===== TAB 2: TELEPORT =====
+local TeleTab = Window:CreateTab("Teleport", 4483362459)
 
-TeleTab:AddButton({
+TeleTab:CreateButton({
     Name = "To Jungle",
     Callback = function()
         game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-1250, 20, 3500)
     end
 })
 
-TeleTab:AddButton({
+TeleTab:CreateButton({
     Name = "To Kingdom",
     Callback = function()
         game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(2500, 50, -3500)
     end
 })
 
-TeleTab:AddButton({
+TeleTab:CreateButton({
     Name = "To Castle",
     Callback = function()
         game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-4500, 100, 6000)
     end
 })
 
-local UtilTab = Window:MakeTab({
-    Name = "Utility",
-    Icon = "rbxassetid://4483345998",
-    PremiumOnly = false
-})
+-- ===== TAB 3: UTILITY =====
+local UtilTab = Window:CreateTab("Utility", 4483362460)
 
-UtilTab:AddSlider({
+UtilTab:CreateSlider({
     Name = "Walk Speed",
-    Min = 16,
-    Max = 250,
+    Range = {16, 250},
     Increment = 1,
-    Default = 16,
+    CurrentValue = 16,
     Callback = function(Value)
         game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
     end
 })
 
-UtilTab:AddButton({
+UtilTab:CreateButton({
     Name = "God Mode (Client)",
     Callback = function()
         local Hum = game.Players.LocalPlayer.Character.Humanoid
@@ -125,11 +124,4 @@ UtilTab:AddButton({
     end
 })
 
-OrionLib:MakeNotification({
-    Name = "Success!",
-    Content = "My Hub đã tải thành công!",
-    Image = "rbxassetid://4483345998",
-    Time = 5
-})
-
-print("[SUCCESS] My Hub loaded!")
+print("[SUCCESS] My Hub loaded (Rayfield)!")
