@@ -5336,7 +5336,9 @@ end
 				local children, v23 = v2:GetChildren()
 
 				for _, v24 in v22, children, v23 do
-					if v24:IsA("Tool") or v24:IsA("Model") and string.find(v24.Name, "Fruit") then
+					-- Chỉ nhận diện Tool (trái rơi) hoặc Model có Handle (trái hiện hình) và BỎ QUA bức tượng Fruit1
+					if (v24:IsA("Tool") and v24:FindFirstChild("Handle")) or 
+					   (v24:IsA("Model") and string.find(v24.Name, "Fruit") and v24:FindFirstChild("Handle") and v24.Name ~= "Fruit1") then
 						return v24
 					end
 				end
@@ -7675,16 +7677,17 @@ end
 		end
 
 
-tbl19.SetWalkSpeed = function(walkSpeed)
-    tbl.WalkSpeed = walkSpeed
+		tbl19.SetWalkSpeed = function(walkSpeed)
+			tbl.WalkSpeed = walkSpeed
 
-    local char = v18.Character
-    local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+			if tbl.WalkSpeed and v18.Character and v18.Character:FindFirstChild("Humanoid") then
+				v18.Character.Humanoid:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
+					v18.Character.Humanoid.WalkSpeed = tbl.WalkSpeed
+				end)
 
-    if humanoid and humanoid.WalkSpeed ~= walkSpeed then
-        humanoid.WalkSpeed = walkSpeed
-    end
-end
+				v18.Character.Humanoid.WalkSpeed = tbl.WalkSpeed
+			end
+		end
 
 
 		tbl19.SetJumpPower = function(jumpPower)
